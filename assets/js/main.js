@@ -24,6 +24,20 @@
   var year = document.querySelector("#year, [data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  var config = window.SITE_CONFIG;
+  if (config) {
+    document.querySelectorAll("[data-email]").forEach(function (link) {
+      link.href = "mailto:" + config.email;
+    });
+    document.querySelectorAll("[data-phone]").forEach(function (link) {
+      link.href = "tel:" + config.phone;
+    });
+    document.querySelectorAll("[data-social]").forEach(function (link) {
+      var network = link.getAttribute("data-social");
+      if (config.social && config.social[network]) link.href = config.social[network];
+    });
+  }
+
   var lightbox = document.querySelector(".lightbox");
   if (lightbox) {
     var image = lightbox.querySelector("img");
