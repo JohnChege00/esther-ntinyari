@@ -45,3 +45,5 @@ body{background:var(--paper);color:var(--ink);transition:background-color .25s,c
 :root[data-theme="dark"] .hero-image-wrap{background:#39352f}
 @media(max-width:800px){.theme-toggle{margin-left:auto;margin-right:12px}}
 @media(prefers-reduced-motion:reduce){.typing-caret{animation:none}}
+
+@media(max-width:800px){.menu-toggle{margin-left:auto}.theme-toggle{margin-left:10px;margin-right:0}}
