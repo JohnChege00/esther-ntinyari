@@ -1,1 +1,45 @@
-const menuButton=document.querySelector(".menu-toggle");const navigation=document.querySelector(".site-nav");menuButton.addEventListener("click",()=>{const open=menuButton.getAttribute("aria-expanded")==="true";menuButton.setAttribute("aria-expanded",String(!open));menuButton.setAttribute("aria-label",open?"Open navigation":"Close navigation");navigation.classList.toggle("is-open",!open)});navigation.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{navigation.classList.remove("is-open");menuButton.setAttribute("aria-expanded","false");menuButton.setAttribute("aria-label","Open navigation")}));document.querySelector("#year").textContent=new Date().getFullYear();const lightbox=document.querySelector(".lightbox");const lightboxImage=lightbox.querySelector("img");document.querySelectorAll(".gallery-item").forEach(item=>item.addEventListener("click",()=>{lightboxImage.src=item.dataset.full;lightboxImage.alt=item.querySelector("img").alt;lightbox.showModal()}));lightbox.querySelector(".lightbox-close").addEventListener("click",()=>lightbox.close());lightbox.addEventListener("click",event=>{if(event.target===lightbox)lightbox.close()});lightbox.addEventListener("close",()=>lightboxImage.removeAttribute("src"));
+(function () {
+  "use strict";
+
+  var toggle = document.querySelector(".menu-toggle");
+  var nav = document.querySelector(".site-nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!open));
+      toggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
+      nav.classList.toggle("is-open", !open);
+    });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Open navigation");
+      });
+    });
+  }
+
+  var year = document.querySelector("#year, [data-year]");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  var lightbox = document.querySelector(".lightbox");
+  if (lightbox) {
+    var image = lightbox.querySelector("img");
+    document.querySelectorAll(".gallery-item").forEach(function (item) {
+      item.addEventListener("click", function () {
+        var source = item.dataset.full || item.querySelector("img").src;
+        image.src = source;
+        image.alt = item.querySelector("img").alt;
+        lightbox.showModal();
+      });
+    });
+    var close = lightbox.querySelector(".lightbox-close");
+    if (close) close.addEventListener("click", function () { lightbox.close(); });
+    lightbox.addEventListener("click", function (event) {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", function () { image.removeAttribute("src"); });
+  }
+})();
