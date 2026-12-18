@@ -49,9 +49,6 @@ body{background:var(--paper);color:var(--ink);transition:background-color .25s,c
 @media(max-width:800px){.menu-toggle{margin-left:auto}.theme-toggle{margin-left:10px;margin-right:0}}
 
 
-.hero-greeting{margin:24px 0 -20px;font:500 clamp(18px,2.1vw,25px) var(--sans);color:var(--ink);letter-spacing:0}
-.hero-greeting span{font:600 clamp(27px,3.2vw,40px) "Dancing Script",cursive;color:var(--accent);display:inline-block;margin-left:4px}
-@media(max-width:560px){.hero-greeting{margin:18px 0 -19px;font-size:17px}.hero-greeting span{font-size:31px}}
 
 .email-icon{width:19px;height:19px;flex:none;color:#EA4335}
 .contact-main{display:inline-flex;align-items:center;gap:11px}
