@@ -52,3 +52,22 @@ body{background:var(--paper);color:var(--ink);transition:background-color .25s,c
 .hero-greeting{margin:24px 0 -20px;font:500 clamp(18px,2.1vw,25px) var(--sans);color:var(--ink);letter-spacing:0}
 .hero-greeting span{font:600 clamp(27px,3.2vw,40px) "Dancing Script",cursive;color:var(--accent);display:inline-block;margin-left:4px}
 @media(max-width:560px){.hero-greeting{margin:18px 0 -19px;font-size:17px}.hero-greeting span{font-size:31px}}
+
+.email-icon{width:19px;height:19px;flex:none;color:#EA4335}
+.contact-main{display:inline-flex;align-items:center;gap:11px}
+.contact-main .email-address{font:23px var(--serif);color:var(--ink)}
+.contact-main .contact-arrow{color:var(--accent);margin-left:2px}
+.email-contact{display:inline-flex;align-items:center;gap:12px}
+.email-contact .email-icon{width:22px;height:22px}
+.email-contact b{font:inherit;color:var(--accent)}
+.social-links a[aria-label="Instagram"]{color:#E4405F!important}
+.social-links a[aria-label="TikTok"]{color:#FE2C55!important}
+.social-links a[aria-label="Facebook"]{color:#1877F2!important}
+.social-links a[aria-label="Instagram"] svg{color:#E4405F!important;stroke:#E4405F}
+.social-links a[aria-label="TikTok"] svg{color:#FE2C55!important;fill:#FE2C55}
+.social-links a[aria-label="Facebook"] svg{color:#1877F2!important;fill:#1877F2}
+.button-dark{min-width:174px;justify-content:space-between;box-shadow:0 5px 16px rgba(33,31,27,.14)}
+.button-dark:hover{background:var(--accent);color:#fff}
+.page-contact .email-contact{font:clamp(18px,2.5vw,26px) var(--serif);border-bottom:1px solid var(--accent);padding:0 0 12px}
+.page-contact .email-contact span{font:inherit}
+.page-contact .email-contact b{font:inherit}
