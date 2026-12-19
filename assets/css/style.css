@@ -393,3 +393,17 @@ img{max-width:100%;height:auto}
  .intro-grid h2,.page-about-intro h2{font-size:clamp(26px,6.7vw,35px)!important}
  .intro-name{font-size:1.48em!important}
 }
+
+
+/* Improve readability of the hero and About paragraphs at every screen size. */
+.hero-intro{font-size:16px!important;line-height:1.75!important}
+.intro-body .lead{font-size:23px!important;line-height:1.65!important}
+.page-about-intro p{font-size:15px!important;line-height:1.8!important}
+@media(max-width:800px){
+ .hero-intro{font-size:13px!important;line-height:1.6!important}
+ .intro-body .lead,.page-about-intro p{font-size:12.5px!important;line-height:1.6!important}
+}
+@media(max-width:560px){
+ .hero-intro{font-size:12px!important;line-height:1.55!important}
+ .intro-body .lead,.page-about-intro p{font-size:12px!important;line-height:1.55!important}
+}
