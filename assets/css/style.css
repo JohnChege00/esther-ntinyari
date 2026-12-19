@@ -209,3 +209,31 @@ img{max-width:100%;height:auto}
  .gallery-item.gallery-tall,.gallery-item.gallery-wide{grid-row:auto!important;grid-column:auto!important}
  .intro-name{white-space:normal}
 }
+
+
+/* Shared visible location treatment for the homepage and contact page. */
+.location-line{
+ display:inline-flex!important;
+ align-items:center!important;
+ gap:10px!important;
+ width:max-content;
+ max-width:100%;
+ min-height:28px;
+ margin:0!important;
+ padding:2px 0!important;
+ color:var(--muted)!important;
+ font:14px/1.5 var(--sans)!important;
+ border:0!important;
+}
+.location-line .location-icon{
+ display:block!important;
+ visibility:visible!important;
+ opacity:1!important;
+ width:21px!important;
+ height:21px!important;
+ min-width:21px!important;
+ flex:0 0 21px!important;
+ overflow:visible!important;
+ color:var(--accent)!important;
+}
+.location-line span{display:inline-block!important;color:inherit!important;font:inherit!important}
