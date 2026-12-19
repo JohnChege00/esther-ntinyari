@@ -121,3 +121,15 @@ img{max-width:100%;height:auto}
  .hero,.section-pad{padding-left:max(6%,env(safe-area-inset-left));padding-right:max(6%,env(safe-area-inset-right))}
  .site-header{padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
 }
+
+
+/* Let every portfolio frame follow its photograph's natural proportions. */
+.gallery,.page-gallery{grid-auto-rows:auto;align-items:start}
+.gallery-item,.page-gallery .gallery-item{display:block;width:100%;height:auto;min-height:0;aspect-ratio:auto;align-self:start;overflow:hidden}
+.gallery-item img,.page-gallery .gallery-item img{display:block;width:100%;height:auto;max-height:none;object-fit:initial;background:transparent;transform:none!important}
+.gallery-item.gallery-tall,.gallery-item.gallery-wide{grid-row:auto;grid-column:auto}
+.gallery-item:after{inset:55% 0 0}
+@media(max-width:560px){
+ .gallery,.page-gallery{grid-auto-rows:auto}
+ .gallery-item.gallery-tall,.gallery-item.gallery-wide{grid-row:auto;grid-column:auto}
+}
