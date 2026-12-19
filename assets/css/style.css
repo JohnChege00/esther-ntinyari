@@ -133,3 +133,79 @@ img{max-width:100%;height:auto}
  .gallery,.page-gallery{grid-auto-rows:auto}
  .gallery-item.gallery-tall,.gallery-item.gallery-wide{grid-row:auto;grid-column:auto}
 }
+
+
+/* Portfolio images use their own intrinsic dimensions, never a fixed card height. */
+.gallery,.page-gallery{
+ display:grid!important;
+ grid-auto-rows:auto!important;
+ align-items:start!important;
+}
+.gallery-item,.page-gallery .gallery-item{
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ aspect-ratio:auto!important;
+ align-self:start!important;
+ padding:0!important;
+ line-height:0!important;
+ overflow:hidden!important;
+ background:transparent!important;
+}
+.gallery-item img,.page-gallery .gallery-item img{
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ object-fit:unset!important;
+ object-position:center!important;
+ background:transparent!important;
+ transform:none!important;
+}
+.gallery-item.gallery-tall,.gallery-item.gallery-wide{
+ grid-row:auto!important;
+ grid-column:auto!important;
+}
+.gallery-item:after{inset:55% 0 0!important}
+.intro-name{
+ font-family:"Dancing Script",cursive!important;
+ font-size:1.42em;
+ font-weight:600;
+ color:var(--accent);
+ white-space:nowrap;
+ letter-spacing:0;
+}
+.page-hero h1.about-name{
+ font-family:"Dancing Script",cursive!important;
+ font-weight:600!important;
+ letter-spacing:0!important;
+}
+.page-contact .contact-location,.home-location{
+ display:inline-flex!important;
+ align-items:center!important;
+ gap:10px!important;
+ min-height:28px;
+ margin:0!important;
+ padding:2px 0;
+ color:var(--muted)!important;
+ font:14px/1.5 var(--sans)!important;
+ border:0!important;
+}
+.page-contact .contact-location .location-icon,.home-location .location-icon{
+ display:block!important;
+ width:21px!important;
+ height:21px!important;
+ min-width:21px;
+ flex:0 0 21px;
+ overflow:visible;
+ color:var(--accent);
+}
+.home-location span{display:inline-block;font:inherit;color:inherit}
+@media(max-width:560px){
+ .gallery,.page-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:auto!important}
+ .gallery-item.gallery-tall,.gallery-item.gallery-wide{grid-row:auto!important;grid-column:auto!important}
+ .intro-name{white-space:normal}
+}
