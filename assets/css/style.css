@@ -73,3 +73,6 @@ body{background:var(--paper);color:var(--ink);transition:background-color .25s,c
 .page-hero h1.about-name{font-family:"Dancing Script",cursive!important;font-weight:600;letter-spacing:0;}
 .page-contact .contact-location{display:flex;align-items:center;gap:10px;margin:0;color:var(--muted);font-size:14px;line-height:1.5;}
 .page-contact .contact-location svg{width:19px;height:19px;flex:none;color:var(--accent);}
+
+.gallery-item img{object-fit:contain;transform:none!important;background:var(--surface-alt);}
+.gallery-item:hover img{transform:none!important;}
