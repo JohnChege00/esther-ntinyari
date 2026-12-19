@@ -380,3 +380,16 @@ img{max-width:100%;height:auto}
  .hero-actions .button span{font-size:12px}
  .hero-actions .text-link{font-size:8px!important;padding-bottom:5px}
 }
+
+
+/* Slightly strengthen the homepage name and About headings without changing the layouts. */
+@media(max-width:800px){
+ .hero h1{font-size:clamp(38px,6.6vw,58px)!important}
+ .intro-grid h2,.page-about-intro h2{font-size:clamp(30px,5.5vw,44px)!important}
+ .intro-name{font-size:1.5em!important}
+}
+@media(max-width:560px){
+ .hero h1{font-size:clamp(30px,8.3vw,46px)!important}
+ .intro-grid h2,.page-about-intro h2{font-size:clamp(26px,6.7vw,35px)!important}
+ .intro-name{font-size:1.48em!important}
+}
