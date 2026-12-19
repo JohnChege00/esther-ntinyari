@@ -360,3 +360,23 @@ img{max-width:100%;height:auto}
  .experience-item h3{font-size:11px!important;line-height:1.35!important}
  .list-label{font-size:7px!important;letter-spacing:.65px!important}
 }
+
+
+/* Keep both homepage hero actions together in one compact row. */
+@media(max-width:800px){
+ .hero-actions{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:clamp(8px,2vw,16px)!important;
+ }
+ .hero-actions .button{flex:0 1 auto;white-space:nowrap}
+ .hero-actions .text-link{flex:0 1 auto;white-space:nowrap}
+}
+@media(max-width:560px){
+ .hero-actions{gap:8px!important;margin-top:16px!important}
+ .hero-actions .button{padding:10px 8px!important;font-size:7px!important;letter-spacing:.25px!important;gap:6px!important}
+ .hero-actions .button span{font-size:12px}
+ .hero-actions .text-link{font-size:8px!important;padding-bottom:5px}
+}
