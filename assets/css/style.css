@@ -407,3 +407,20 @@ img{max-width:100%;height:auto}
  .hero-intro{font-size:12px!important;line-height:1.55!important}
  .intro-body .lead,.page-about-intro p{font-size:12px!important;line-height:1.55!important}
 }
+
+
+/* Give Esther's hero name more scale and remove the excess space above it. */
+.hero{padding-top:42px!important}
+.hero-copy{padding-top:0!important}
+.hero h1{
+ font-size:clamp(92px,10.8vw,156px)!important;
+ margin-top:0!important;
+}
+@media(max-width:800px){
+ .hero{padding-top:26px!important}
+ .hero h1{font-size:clamp(46px,7.2vw,68px)!important;margin-top:0!important}
+}
+@media(max-width:560px){
+ .hero{padding-top:20px!important}
+ .hero h1{font-size:clamp(35px,10vw,52px)!important;margin-top:0!important}
+}
