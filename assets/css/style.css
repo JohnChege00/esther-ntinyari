@@ -237,3 +237,9 @@ img{max-width:100%;height:auto}
  color:var(--accent)!important;
 }
 .location-line span{display:inline-block!important;color:inherit!important;font:inherit!important}
+
+
+/* A cool teal pin contrasts with the portfolio's warm gold palette. */
+.location-line .location-icon{
+ color:#6f9b9b!important;
+}
