@@ -432,3 +432,10 @@ img{max-width:100%;height:auto}
 .portfolio-network a:hover{opacity:.65}
 .portfolio-network a span{margin-left:4px}
 @media(max-width:560px){.portfolio-network{gap:10px 16px;font-size:12px}}
+
+
+.page-share{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding-top:15px;border-top:1px solid var(--line)}
+.page-share>span{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.page-share a,.page-share button{font:inherit;font-size:10px;color:var(--muted);background:transparent;border:0;padding:5px 0;cursor:pointer}
+.page-share a:hover,.page-share button:hover{color:var(--ink)}
+@media(max-width:800px){.page-share{justify-content:flex-start;gap:12px}.page-share>span{width:100%}}
