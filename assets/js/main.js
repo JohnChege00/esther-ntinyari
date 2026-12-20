@@ -116,6 +116,62 @@
     }
   }
 
+  var footer = document.querySelector(".site-footer");
+  if (footer && !footer.querySelector(".page-share")) {
+    var share = document.createElement("nav");
+    share.className = "page-share";
+    share.setAttribute("aria-label", "Share this page");
+    var shareLabel = document.createElement("span");
+    shareLabel.textContent = "Share this page";
+    share.append(shareLabel);
+    var pageUrl = window.location.href;
+    var shareText = encodeURIComponent(document.title + " " + pageUrl);
+    [
+      ["WhatsApp", "https://wa.me/?text=" + shareText],
+      ["Facebook", "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl)],
+      ["X", "https://twitter.com/intent/tweet?text=" + encodeURIComponent(document.title) + "&url=" + encodeURIComponent(pageUrl)]
+    ].forEach(function (item) {
+      var link = document.createElement("a");
+      link.href = item[1];
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = item[0];
+      share.append(link);
+    });
+    var copy = document.createElement("button");
+    copy.type = "button";
+    copy.textContent = "Copy link";
+    copy.addEventListener("click", async function () {
+      try {
+        await navigator.clipboard.writeText(pageUrl);
+        copy.textContent = "Link copied";
+      } catch (error) {
+        var field = document.createElement("textarea");
+        field.value = pageUrl;
+        field.setAttribute("readonly", "");
+        field.style.position = "absolute";
+        field.style.left = "-9999px";
+        document.body.append(field);
+        field.select();
+        var copied = document.execCommand("copy");
+        field.remove();
+        copy.textContent = copied ? "Link copied" : "Copy unavailable";
+      }
+      window.setTimeout(function () { copy.textContent = "Copy link"; }, 2200);
+    });
+    share.append(copy);
+    if (navigator.share) {
+      var nativeShare = document.createElement("button");
+      nativeShare.type = "button";
+      nativeShare.textContent = "Share";
+      nativeShare.addEventListener("click", function () {
+        navigator.share({ title: document.title, url: pageUrl }).catch(function () {});
+      });
+      share.append(nativeShare);
+    }
+    footer.append(share);
+  }
+
   var lightbox = document.querySelector(".lightbox");
   if (lightbox) {
     var image = lightbox.querySelector("img");
