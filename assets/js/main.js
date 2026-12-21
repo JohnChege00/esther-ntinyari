@@ -158,6 +158,21 @@
       socials.append(link);
     });
     footer.append(socials);
+    if (!footer.querySelector(".portfolio-network,.site-network")) {
+      const network = document.createElement("nav");
+      network.className = "portfolio-network";
+      network.setAttribute("aria-label", "Esther's websites");
+      const heading = document.createElement("span");
+      heading.textContent = "Explore Esther's work";
+      network.append(heading);
+      [["Runway portfolio","https://johnchege00.github.io/esther-ntinyari-runway/"],["Visual diary","https://johnchege00.github.io/Esther-ntinyari-polaroid-/"]].forEach(([label, url]) => {
+        const link = document.createElement("a");
+        link.href = url;
+        link.textContent = label + " ↗";
+        network.append(link);
+      });
+      footer.append(network);
+    }
   }
 
 })();
