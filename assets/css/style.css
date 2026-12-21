@@ -439,3 +439,10 @@ img{max-width:100%;height:auto}
 .page-share a,.page-share button{font:inherit;font-size:10px;color:var(--muted);background:transparent;border:0;padding:5px 0;cursor:pointer}
 .page-share a:hover,.page-share button:hover{color:var(--ink)}
 @media(max-width:800px){.page-share{justify-content:flex-start;gap:12px}.page-share>span{width:100%}}
+
+
+.footer-social-icons{display:flex;align-items:center;gap:16px;width:100%;padding:15px 7%;border-top:1px solid var(--line,rgba(128,128,128,.25))}
+.footer-social-icons a{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;text-decoration:none;transition:transform .2s ease,opacity .2s ease}
+.footer-social-icons a:hover{transform:translateY(-2px);opacity:.82}
+.footer-social-icons svg{display:block;width:22px;height:22px}
+@media(max-width:560px){.footer-social-icons{padding:14px 7%;gap:18px}}
